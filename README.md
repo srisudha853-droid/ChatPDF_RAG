@@ -124,7 +124,7 @@ streamlit run app.py
 
 ## 🌐 Live Demo
 
-[Open ChatPDF Application](YOUR_STREAMLIT_APP_URL)
+[Open ChatPDF Application](https://chatpdf-rag-kavya.streamlit.app/)
 
 ## 👩‍💻 Developer
 
