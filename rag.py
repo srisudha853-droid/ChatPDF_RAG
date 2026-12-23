@@ -1,8 +1,10 @@
-
+import os
+import streamlit as st
 import re
 import fitz
 import pytesseract
 import base64
+import platform
 from groq import Groq
 
 from dotenv import load_dotenv
@@ -14,11 +16,19 @@ from langchain_groq import ChatGroq
 
 
 # Tesseract installation path
-pytesseract.pytesseract.tesseract_cmd = (
-    r"C:\Program Files\Tesseract-OCR\tesseract.exe"
-)
+if platform.system() == "Windows":
+    pytesseract.pytesseract.tesseract_cmd = (
+        r"C:\Program Files\Tesseract-OCR\tesseract.exe"
+    )
 
 load_dotenv()
+
+# Load Groq API key from Streamlit Cloud Secrets
+try:
+    if "GROQ_API_KEY" in st.secrets:
+        os.environ["GROQ_API_KEY"] = st.secrets["GROQ_API_KEY"]
+except Exception:
+    pass
 
 
 # 1. Load embedding model
