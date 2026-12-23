@@ -1,0 +1,82 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Manrope:wght@600;700;800&display=swap');
+
+:root {
+  --navy: #0B1220; --slate: #172338; --white: #F5F7FB;
+  --cyan: #35C6D9; --violet: #9875F5; --muted: #B4BFD3; --line: #2C3B58;
+}
+
+.stApp { background: var(--navy); color: var(--white); font-family: 'Inter', sans-serif; }
+[data-testid="stHeader"] { background: transparent; }
+.block-container { max-width: 1440px; padding: 3.5rem 2rem 2rem; }
+.stApp h1, .stApp h2, .stApp h3 { font-family: 'Manrope', sans-serif; color: var(--white); }
+
+.brand { display: flex; align-items: center; gap: .7rem; font: 800 1.35rem 'Manrope', sans-serif; }
+.logo { display: grid; place-items: center; width: 2.4rem; height: 2.4rem; border-radius: 10px;
+        background: linear-gradient(135deg, var(--cyan), var(--violet)); }
+
+.hero { text-align: center; margin: 1.5rem auto 1rem; }
+.stApp .hero h1 { font-size: clamp(2.3rem, 5.5vw, 4.2rem); font-weight: 800;
+                  letter-spacing: -.035em; line-height: 1.1; }
+.hero p { color: var(--muted); font-size: 1.1rem; }
+.hero .tagline { color: #C3B0FA; font-weight: 500; margin: 0; }
+
+.st-key-upload_card, .st-key-viewer_panel, .st-key-chat_panel {
+  background: var(--slate); border: 1px solid var(--line) !important;
+  border-radius: 20px; box-shadow: 0 18px 50px rgba(0,0,0,.35); }
+.st-key-upload_card { padding: 2rem; }
+.st-key-viewer_panel, .st-key-chat_panel { padding: 1.2rem; }
+
+.drop { text-align: center; }
+.drop-icon { font-size: 4rem; }
+.drop p { color: var(--muted); }
+
+[data-testid="stFileUploaderDropzone"] {
+  background: var(--navy); border: 2px dashed var(--cyan); border-radius: 14px;
+  min-height: 130px; justify-content: center; flex-wrap: wrap; }
+[data-testid="stFileUploaderDropzone"] :is(span, small) { color: var(--muted); }
+[data-testid="stFileUploaderDropzone"] button {
+  background: var(--cyan); color: var(--navy); border: 0; font-weight: 600; }
+[data-testid="stFileUploaderDropzone"] button :is(span, p) { color: var(--navy); }
+[data-testid="stFileUploaderFile"] :is(div, small, span) { color: var(--white); }
+
+.file { display: flex; flex-direction: column; padding: .8rem 1rem; border-radius: 12px;
+        border: 1px solid var(--line); overflow-wrap: anywhere; }
+.file span { color: var(--cyan); font-size: .9rem; }
+
+.stButton > button { background: var(--slate); color: var(--white); border: 1px solid var(--line);
+                     border-radius: 10px; font-weight: 600; transition: .2s; }
+.stButton > button:hover { border-color: var(--cyan); color: var(--cyan); }
+.stButton > button[data-testid*="primary"] {
+  background: var(--cyan); color: var(--navy); border: 0; min-height: 3rem; }
+.stButton > button[data-testid*="primary"]:hover { color: var(--navy); filter: brightness(1.1); }
+.stButton > button:focus-visible { outline: 2px solid var(--white); }
+
+.stApp h3.filename { font-size: 1.15rem; overflow-wrap: anywhere; }
+.page-view { height: 560px; overflow: auto; background: var(--navy); border-radius: 12px; padding: 12px; }
+.page-view img { display: block; margin: 0 auto; max-width: none; background: white; }
+
+[data-testid="stChatMessage"] { background: var(--navy); border: 1px solid var(--line);
+                                border-radius: 14px; padding: 1rem; }
+.st-key-messages [data-testid="stChatMessage"]:has([aria-label*="user"]) {
+  background: #263655; border-color: var(--violet); margin-left: 10%; }
+
+[data-testid="stChatInput"] > div { background: var(--navy); border: 1.5px solid #52658A;
+                                    border-radius: 14px; }
+[data-testid="stChatInput"] > div:focus-within { border-color: var(--cyan);
+                                                 box-shadow: 0 0 0 2px rgba(53,198,217,.25); }
+[data-testid="stChatInput"] [data-baseweb] { background: transparent; border: 0; }
+[data-testid="stChatInput"] textarea { color: var(--white); -webkit-text-fill-color: var(--white);
+                                       caret-color: var(--cyan); font-size: 1rem; }
+[data-testid="stChatInput"] textarea::placeholder { color: var(--muted);
+                                                    -webkit-text-fill-color: var(--muted); }
+[data-testid="stChatInputSubmitButton"] { background: var(--cyan); color: var(--navy); border-radius: 9px; }
+[data-testid="stChatInputSubmitButton"]:disabled { opacity: .65; }
+
+@media (max-width: 900px) {
+  .block-container { padding: 3.5rem 1rem 1rem; }
+  .st-key-workspace [data-testid="stHorizontalBlock"] { flex-wrap: wrap; }
+  .st-key-workspace [data-testid="stColumn"]:has(.st-key-viewer_panel),
+  .st-key-workspace [data-testid="stColumn"]:has(.st-key-chat_panel) { flex: 1 1 100%; min-width: 100%; }
+  .st-key-upload_card { padding: 1rem; }
+  .page-view { height: 440px; }
+}

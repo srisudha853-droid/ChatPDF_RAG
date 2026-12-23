@@ -1,0 +1,22 @@
+
+# Environment variables and secrets
+.env
+.env.*
+
+# Python cache
+__pycache__/
+*.py[cod]
+
+# Virtual environments
+venv/
+.venv/
+
+# Generated vector database
+vectorstore/
+
+# Temporary files
+*.log
+.DS_Store
+
+.vscode/
+test_vision.py

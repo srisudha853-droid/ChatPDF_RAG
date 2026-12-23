@@ -1,0 +1,14 @@
+
+streamlit
+pymupdf
+langchain
+langchain-community
+langchain-text-splitters
+langchain-huggingface
+langchain-classic
+sentence-transformers
+faiss-cpu
+langchain-groq
+groq
+python-dotenv
+pytesseract
